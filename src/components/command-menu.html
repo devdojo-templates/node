@@ -1,0 +1,102 @@
+<Props
+    pages
+    links
+    showHome="0"
+    homeUrl="/"
+    homeLabel="Home"
+    buttonLabel="Open the menu"
+    placeholder="Go to…"
+    pagesLabel="Pages"
+    writingLabel="Writing"
+    projectsLabel="Projects"
+    linksLabel="Elsewhere"
+    actionsLabel="Actions"
+    themeLabel="Switch theme"
+    themeMeta="Light or dark"
+    emptyLabel="Nothing matches that."
+    hint="opens this from anywhere"
+    writingLimit="5"
+/>
+<div class="fixed top-4 left-4 z-40 flex items-center gap-2 sm:top-6 sm:left-6">
+    {{-- The Home button is in the markup on every page (hidden on the home page itself) so the chrome outside <main> is identical everywhere and instant navigation can carry it between pages; a page change flips `hidden`, which is what plays the arrival animation. --}}
+    <a href="{homeUrl}" data-island-home <If condition="! showHome"> hidden </If> aria-label="{homeLabel}" title="{homeLabel}" class="island grid size-12 place-items-center rounded-full text-ink transition-transform duration-150 ease-out hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+            <path d="M3.25 11.5 12 3.75l8.75 7.75"/>
+            <path d="M5.5 10v9.25a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V10"/>
+            <path d="M9.75 20.25v-5.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v5.5"/>
+        </svg>
+    </a>
+    <button type="button" data-menu-open data-island-menu aria-label="{buttonLabel}" title="{buttonLabel}" class="island grid size-12 place-items-center rounded-full text-ink transition-transform duration-150 ease-out hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+        </svg>
+    </button>
+</div>
+
+<dialog data-menu aria-label="{buttonLabel}" class="menu-dialog fixed inset-0 size-full bg-transparent">
+    <div class="flex min-h-full items-start justify-center px-4 pt-[12vh] pb-8">
+        <div class="menu-panel w-full max-w-xl overflow-hidden rounded-xl">
+            <div class="border-b border-line px-5 py-4">
+                <input data-menu-input type="text" autocomplete="off" spellcheck="false" placeholder="{placeholder}" aria-label="{placeholder}" class="w-full bg-transparent text-lg text-ink placeholder:text-muted focus:outline-none">
+            </div>
+
+            <div data-menu-list class="max-h-[22rem] overflow-y-auto p-2">
+                <div data-menu-group>
+                    <p class="px-3 pt-3 pb-1 text-sm text-muted">{pagesLabel}</p>
+                    <Foreach pages="item">
+                        <a data-menu-item href="{item.url}" class="flex items-center gap-4 rounded-md px-3 py-2 hover:bg-raised focus-visible:bg-raised focus-visible:outline-none">
+                            <span class="min-w-0 flex-1 truncate">{item.label}</span>
+                            <span class="shrink-0 text-sm text-muted">{item.url}</span>
+                        </a>
+                    </Foreach>
+                </div>
+
+                <div data-menu-group>
+                    <p class="px-3 pt-3 pb-1 text-sm text-muted">{writingLabel}</p>
+                    <Foreach writing="entry">
+                        <a data-menu-item href="{entry.link}" class="flex items-center gap-4 rounded-md px-3 py-2 hover:bg-raised focus-visible:bg-raised focus-visible:outline-none">
+                            <span class="min-w-0 flex-1 truncate">{entry.title}</span>
+                            <span class="shrink-0 text-sm text-muted">{entry.dateFormatted}</span>
+                        </a>
+                        <Break condition="loop.iteration == writingLimit" />
+                    </Foreach>
+                </div>
+
+                <div data-menu-group>
+                    <p class="px-3 pt-3 pb-1 text-sm text-muted">{projectsLabel}</p>
+                    <Foreach projects="project">
+                        <a data-menu-item href="{project.url}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-md px-3 py-2 hover:bg-raised focus-visible:bg-raised focus-visible:outline-none">
+                            <span class="min-w-0 flex-1 truncate">{project.name}</span>
+                            <span class="shrink-0 text-sm text-muted">{project.meta}</span>
+                        </a>
+                    </Foreach>
+                </div>
+
+                <div data-menu-group>
+                    <p class="px-3 pt-3 pb-1 text-sm text-muted">{linksLabel}</p>
+                    <Foreach links="link">
+                        <a data-menu-item href="{link.url}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-md px-3 py-2 hover:bg-raised focus-visible:bg-raised focus-visible:outline-none">
+                            <span class="min-w-0 flex-1 truncate">{link.label}</span>
+                            <span class="shrink-0 text-sm text-muted">{link.handle}</span>
+                        </a>
+                    </Foreach>
+                </div>
+
+                <div data-menu-group>
+                    <p class="px-3 pt-3 pb-1 text-sm text-muted">{actionsLabel}</p>
+                    <button type="button" data-menu-item data-menu-action="theme" class="flex w-full items-center gap-4 rounded-md px-3 py-2 text-left hover:bg-raised focus-visible:bg-raised focus-visible:outline-none">
+                        <span class="min-w-0 flex-1 truncate">{themeLabel}</span>
+                        <span class="shrink-0 text-sm text-muted">{themeMeta}</span>
+                    </button>
+                </div>
+            </div>
+
+            <p data-menu-empty hidden class="px-5 py-8 text-center text-muted">{emptyLabel}</p>
+
+            <div class="flex items-center justify-between gap-4 border-t border-line px-5 py-3 text-sm text-muted">
+                <span><span data-menu-hotkey>⌘K</span> {hint}</span>
+                <span>Esc to close</span>
+            </div>
+        </div>
+    </div>
+</dialog>

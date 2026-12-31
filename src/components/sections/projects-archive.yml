@@ -1,0 +1,5 @@
+fields:
+    showDescription:
+        type: toggle
+        label: Show descriptions
+        default: "1"

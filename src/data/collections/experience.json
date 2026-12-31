@@ -1,0 +1,26 @@
+[
+    {
+        "year": "2026",
+        "badge": "Present",
+        "role": "Senior Product Designer",
+        "org": "Arbor",
+        "orgUrl": "https://example.com",
+        "location": "Copenhagen, DK"
+    },
+    {
+        "year": "2023",
+        "badge": "",
+        "role": "Product Designer",
+        "org": "Halcyon",
+        "orgUrl": "https://example.com",
+        "location": "Berlin, DE"
+    },
+    {
+        "year": "2020",
+        "badge": "",
+        "role": "Design Intern",
+        "org": "Studio Peil",
+        "orgUrl": "https://example.com",
+        "location": "Rotterdam, NL"
+    }
+]

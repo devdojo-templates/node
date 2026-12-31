@@ -1,0 +1,22 @@
+fields:
+    label:
+        type: text
+        label: Label
+        default: "404"
+    heading:
+        type: text
+        label: Heading
+        default: This page is not here.
+    body:
+        type: textarea
+        label: Body
+        rows: 3
+        default: It may have been renamed, or it may never have existed. Both happen.
+    linkLabel:
+        type: text
+        label: Link label
+        default: Go home
+    linkUrl:
+        type: url
+        label: Link URL
+        default: /

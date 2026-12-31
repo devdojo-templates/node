@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   The design system lives in two layers.
+
+   `@theme` maps every Tailwind token onto a plain custom property
+   (`--color-ink` -> `var(--c-ink)`), and the real values are declared
+   below on `:root`. Utilities therefore compile to `var(--color-ink)`,
+   which resolves live — so swapping the `--c-*` values under a media
+   query or a `[data-theme]` attribute repaints the entire site with
+   no `dark:` class anywhere in the markup.
+   --------------------------------------------------------------- */
+@theme {
+    --color-canvas: var(--c-canvas);
+    --color-surface: var(--c-surface);
+    --color-raised: var(--c-raised);
+    --color-ink: var(--c-ink);
+    --color-muted: var(--c-muted);
+    --color-faint: var(--c-faint);
+    --color-line: var(--c-line);
+    --color-accent: var(--c-accent);
+    --color-accent-ink: var(--c-accent-ink);
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-sans--font-feature-settings: "cv02", "cv03", "cv04", "ss03";
+    --font-display: "Literata", ui-serif, Georgia, serif;
+}
+
+/* Light — the default. A warm neutral grey rather than a cool one, so
+   the page reads as paper rather than as a screen. */
+:root {
+    color-scheme: light;
+
+    --c-canvas: #f6f6f5;
+    --c-surface: #ffffff;
+    --c-raised: #ececea;
+    --c-ink: #161615;
+    --c-muted: #6b6b66;
+    --c-faint: #a3a39c;
+    --c-line: #e3e3df;
+    /* There is no chromatic accent in Smoke. Emphasis is ink, recession
+       is muted, and that restraint is the whole idea — see design.md. */
+    --c-accent: #161615;
+    --c-accent-ink: #f6f6f5;
+
+    --float-surface: rgb(255 255 255 / 0.75);
+    --shadow-island:
+        0 0 0 1px rgb(25 37 50 / 0.05),
+        0 3px 7px -3px rgb(25 37 50 / 0.1),
+        0 6px 12px -2px rgb(25 37 50 / 0.1),
+        inset 0 0 0 1px rgb(255 255 255 / 0.5);
+    --shadow-panel:
+        0 0 0 1px rgb(25 37 50 / 0.06),
+        0 8px 16px -8px rgb(25 37 50 / 0.1),
+        0 28px 56px -12px rgb(25 37 50 / 0.18);
+    --backdrop-tint: rgb(28 28 26 / 0.28);
+}
+
+/* Dark follows the system by default; an explicit `data-theme="light"`
+   opts back out of it. Both blocks below carry identical values — one
+   answers the OS, the other answers the toggle. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --c-canvas: #111110;
+        --c-surface: #1a1a18;
+        --c-raised: #242421;
+        --c-ink: #ededea;
+        --c-muted: #9a9a92;
+        --c-faint: #6e6e68;
+        --c-line: #2a2a27;
+        --c-accent: #ededea;
+        --c-accent-ink: #111110;
+
+        --float-surface: rgb(30 30 28 / 0.72);
+        /* Shadows read as grey smears on a dark ground; definition comes
+           from rings instead. */
+        --shadow-island: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+        --shadow-panel:
+            0 0 0 1px rgb(255 255 255 / 0.1),
+            0 28px 56px -12px rgb(0 0 0 / 0.6);
+        --backdrop-tint: rgb(8 8 7 / 0.55);
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --c-canvas: #111110;
+    --c-surface: #1a1a18;
+    --c-raised: #242421;
+    --c-ink: #ededea;
+    --c-muted: #9a9a92;
+    --c-faint: #6e6e68;
+    --c-line: #2a2a27;
+    --c-accent: #ededea;
+    --c-accent-ink: #111110;
+
+    --float-surface: rgb(30 30 28 / 0.72);
+    --shadow-island: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    --shadow-panel:
+        0 0 0 1px rgb(255 255 255 / 0.1),
+        0 28px 56px -12px rgb(0 0 0 / 0.6);
+    --backdrop-tint: rgb(8 8 7 / 0.55);
+}
+
+body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------
+   The column grid.
+
+   One narrow label column and one content column, shared by every
+   section on every page so the left edges never drift. Defined once
+   as a utility rather than repeated as a class string, because a
+   single divergent gap is visible immediately at this level of
+   restraint.
+   --------------------------------------------------------------- */
+@utility page-grid {
+    display: grid;
+
+    @variant md {
+        grid-template-columns: 10rem minmax(0, 1fr);
+        column-gap: --spacing(12);
+    }
+}
+
+/* ---------------------------------------------------------------
+   Links.
+
+   Underlines sit on the hairline colour and come up to ink on hover,
+   which is the whole hover vocabulary for running text. Colour changes
+   are deliberately untransitioned; only things that move get a
+   transition.
+   --------------------------------------------------------------- */
+@utility link-quiet {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+        text-decoration-color: var(--color-ink);
+    }
+}
+
+/* Running Inter copy — the introduction, the biography, any block that
+   arrives as HTML but belongs to the interface voice rather than the
+   reading voice. */
+@utility running-text {
+    & > * + * {
+        margin-top: 1.3em;
+    }
+
+    & a {
+        text-decoration-line: underline;
+        text-decoration-color: var(--color-faint);
+        text-underline-offset: 3px;
+    }
+
+    & a:hover {
+        text-decoration-color: var(--color-ink);
+    }
+
+    & strong {
+        font-weight: 500;
+    }
+}
+
+/* ---------------------------------------------------------------
+   Reading surfaces.
+
+   Literata is the reading voice: essay bodies, their headings, and
+   pull quotes. Everything else on the site is Inter.
+   --------------------------------------------------------------- */
+.prose {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+}
+
+.prose > * + * {
+    margin-top: 1.4em;
+}
+
+.prose h2 {
+    margin-top: 2.4em;
+    margin-bottom: -0.4em;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.prose h3 {
+    margin-top: 2em;
+    margin-bottom: -0.5em;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.prose a {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-faint);
+    text-underline-offset: 3px;
+}
+
+.prose a:hover {
+    text-decoration-color: var(--color-ink);
+}
+
+.prose strong {
+    font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.25em;
+}
+
+.prose ul {
+    list-style: disc;
+}
+
+.prose ol {
+    list-style: decimal;
+}
+
+.prose li::marker {
+    color: var(--color-faint);
+}
+
+.prose li + li {
+    margin-top: 0.5em;
+}
+
+.prose blockquote {
+    padding-left: 1.25em;
+    border-left: 1px solid var(--color-line);
+    color: var(--color-muted);
+}
+
+.prose hr {
+    margin-block: 2.5em;
+    border-color: var(--color-line);
+}
+
+.prose code {
+    padding: 0.15em 0.35em;
+    border-radius: 0.25rem;
+    background-color: var(--color-raised);
+    font-family: var(--font-sans);
+    font-size: 0.875em;
+}
+
+/* ---------------------------------------------------------------
+   The command menu — the one piece of the site that moves.
+
+   Everything else paints instantly and stays put; the deadsimplesites
+   brief is explicit about no scroll-driven animation, so the single
+   authored motion moment lives here, in the surface the visitor opens
+   on purpose.
+   --------------------------------------------------------------- */
+@utility island {
+    background-color: var(--float-surface);
+    box-shadow: var(--shadow-island);
+    backdrop-filter: blur(24px) saturate(1.8);
+}
+
+/* The floating cluster.
+
+   The home page shows the command button alone. Every other page puts a Home
+   button in front of it, and on arrival that button eases in while the command
+   button slides across into its new place — one 3.5rem step, the width of the
+   button plus the gap.
+
+   Both buttons sit in their finished positions by default; the animation only
+   exists while `js-motion` is on the root, so no scripting and reduced motion
+   both simply get the finished cluster. `backwards` rather than `both` is
+   deliberate: a filling animation keeps owning `transform` after it ends, which
+   would leave the hover scale on these buttons permanently dead. */
+@media (prefers-reduced-motion: no-preference) {
+    .js-motion [data-island-home] {
+        animation: island-home-in 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    /* Sibling-scoped: on the home page there is no button to make room for
+       (the Home button is in the markup but hidden there), so the command
+       button must not slide in from an offset that never existed. */
+    .js-motion [data-island-home]:not([hidden]) ~ [data-island-menu] {
+        animation: island-menu-slide 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+}
+
+@keyframes island-home-in {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes island-menu-slide {
+    from {
+        transform: translateX(-3.5rem);
+    }
+}
+
+.menu-dialog {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    max-height: 100%;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+}
+
+.menu-dialog::backdrop {
+    background-color: var(--backdrop-tint);
+    backdrop-filter: blur(2px);
+}
+
+.menu-panel {
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .menu-dialog[open] .menu-panel {
+        animation: menu-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .menu-dialog[open]::backdrop {
+        animation: fade-in 180ms ease-out both;
+    }
+}
+
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* The active row is driven by the keyboard as well as the pointer, so
+   the highlight is an attribute rather than a `:hover` rule. */
+[data-menu-item][data-active="true"] {
+    background-color: var(--color-raised);
+}

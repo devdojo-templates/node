@@ -1,0 +1,6 @@
+fields:
+    name: text
+    url: url
+    description: textarea
+    meta: text
+    external: toggle

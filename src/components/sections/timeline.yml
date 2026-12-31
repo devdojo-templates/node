@@ -1,0 +1,5 @@
+fields:
+    showLocation:
+        type: toggle
+        label: Show locations
+        default: "1"

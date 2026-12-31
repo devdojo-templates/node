@@ -1,0 +1,29 @@
+<Props
+    items
+    current=""
+    label="More writing"
+/>
+<section class="px-6">
+    <div class="page-grid mx-auto max-w-3xl pb-12 md:pb-16">
+        <div class="h-px bg-line" aria-hidden="true"></div>
+        <div class="h-px bg-line max-md:hidden" aria-hidden="true"></div>
+        <div class="pt-10 md:pt-12">
+            <h2 class="font-display text-muted">{label}</h2>
+        </div>
+        <div class="pt-3 md:pt-12">
+            <ul role="list" class="-mx-2 -mt-2">
+                <Foreach items="entry">
+                    <If condition="entry.slug != current">
+                        <li>
+                            <a href="{entry.link}" class="group flex items-center gap-4 rounded-md px-2 py-2 hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                                <span class="min-w-0 flex-1 text-pretty">{entry.title}</span>
+                                <span class="shrink-0 text-base text-muted sm:text-sm">{entry.dateFormatted}</span>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted opacity-0 transition duration-150 ease-out group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
+                            </a>
+                        </li>
+                    </If>
+                </Foreach>
+            </ul>
+        </div>
+    </div>
+</section>

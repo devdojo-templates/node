@@ -1,0 +1,52 @@
+<Props
+    title="Milo Hartveit — Product Designer"
+    description="Product designer in Copenhagen. I write about interface craft, restraint, and the parts of the work that resist being turned into a process."
+    showHome="0"
+/>
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <script>
+        // Both of these run before first paint. The theme stamp keeps a reader
+        // who picked a theme from seeing the other one flash; the motion flag
+        // has to beat the first frame too, because the island animation starts
+        // from an offset and adding the class later would show the finished
+        // position first and then jump back to animate.
+        (function () {
+            try {
+                var saved = localStorage.getItem('node-theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (error) {}
+
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('js-motion');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400..600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap" rel="stylesheet">
+    <Vite src="src/css/site.css" />
+</head>
+<body class="isolate bg-canvas font-sans text-base text-ink" data-instant-navigation>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-accent-ink">Skip to content</a>
+
+    <CommandMenu :pages="site.nav_links" :links="site.social" :showHome="showHome"/>
+
+    <main id="main">
+        <Slot />
+    </main>
+
+    <Footer :pages="site.nav_links" :links="site.social"/>
+
+    <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+fields:
+    pages:
+        type: repeater
+        label: Pages
+        item_label: label
+        add_button_label: Add a page
+        source: site.nav_links
+        sub_fields:
+            label: text
+            url: url
+    links:
+        type: repeater
+        label: Elsewhere
+        item_label: label
+        add_button_label: Add a link
+        source: site.social
+        sub_fields:
+            label: text
+            url: url
+            handle: text
+    showHome:
+        type: toggle
+        label: Show the Home button
+        default: "0"
+    homeUrl:
+        type: url
+        label: Home button URL
+        default: /
+    homeLabel:
+        type: text
+        label: Home button label
+        default: Home
+    buttonLabel:
+        type: text
+        label: Button label
+        default: Open the menu
+    placeholder:
+        type: text
+        label: Search placeholder
+        default: Go to…
+    pagesLabel:
+        type: text
+        label: Pages group heading
+        default: Pages
+    writingLabel:
+        type: text
+        label: Writing group heading
+        default: Writing
+    projectsLabel:
+        type: text
+        label: Projects group heading
+        default: Projects
+    linksLabel:
+        type: text
+        label: Elsewhere group heading
+        default: Elsewhere
+    actionsLabel:
+        type: text
+        label: Actions group heading
+        default: Actions
+    themeLabel:
+        type: text
+        label: Theme action label
+        default: Switch theme
+    themeMeta:
+        type: text
+        label: Theme action detail
+        default: Light or dark
+    emptyLabel:
+        type: text
+        label: Empty state
+        default: Nothing matches that.
+    hint:
+        type: text
+        label: Hotkey hint
+        default: opens this from anywhere
+    writingLimit:
+        type: number
+        label: Essays to list
+        min: 1
+        max: 24
+        step: 1
+        default: "5"

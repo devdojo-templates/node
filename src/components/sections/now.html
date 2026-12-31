@@ -1,0 +1,22 @@
+<Props
+    label="Now"
+/>
+<section class="px-6">
+    <div class="page-grid mx-auto max-w-3xl pb-12 md:pb-16">
+        <div class="h-px bg-line" aria-hidden="true"></div>
+        <div class="h-px bg-line max-md:hidden" aria-hidden="true"></div>
+        <div class="pt-10 md:pt-12">
+            <h2 class="font-display text-muted">{label}</h2>
+        </div>
+        <div class="pt-3 md:pt-12">
+            <dl class="space-y-3">
+                <Foreach now="item">
+                    <div class="flex flex-wrap items-baseline gap-x-4">
+                        <dt class="w-20 shrink-0 text-muted">{item.label}</dt>
+                        <dd class="min-w-0 flex-1 text-pretty">{item.value}<span class="text-muted"> — {item.meta}</span></dd>
+                    </div>
+                </Foreach>
+            </dl>
+        </div>
+    </div>
+</section>

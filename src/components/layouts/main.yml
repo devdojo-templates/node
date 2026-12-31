@@ -1,0 +1,14 @@
+fields:
+    title:
+        type: text
+        label: Page title
+        default: Milo Hartveit — Product Designer
+    description:
+        type: textarea
+        label: Meta description
+        rows: 3
+        default: Product designer in Copenhagen. I write about interface craft, restraint, and the parts of the work that resist being turned into a process.
+    showHome:
+        type: toggle
+        label: Show the Home button
+        default: "0"

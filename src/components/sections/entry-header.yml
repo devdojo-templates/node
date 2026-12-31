@@ -1,0 +1,38 @@
+fields:
+    showAvatar:
+        type: toggle
+        label: Show the avatar
+        default: "1"
+    avatar:
+        type: image
+        label: Avatar
+        default: /images/avatar.jpg
+    avatarAlt:
+        type: text
+        label: Avatar alt text
+        default: ""
+    name:
+        type: text
+        label: Name
+        default: Milo Hartveit
+    homeUrl:
+        type: url
+        label: Home link
+        default: /
+    title:
+        type: text
+        label: Title
+        default: An essay
+    description:
+        type: textarea
+        label: Standfirst
+        rows: 2
+        default: ""
+    dateFormatted:
+        type: text
+        label: Date
+        default: ""
+    readTime:
+        type: text
+        label: Reading time
+        default: ""

@@ -1,0 +1,30 @@
+fields:
+    showAvatar:
+        type: toggle
+        label: Show the avatar
+        default: "1"
+    avatar:
+        type: image
+        label: Avatar
+        default: /images/avatar.jpg
+    avatarAlt:
+        type: text
+        label: Avatar alt text
+        default: ""
+    name:
+        type: text
+        label: Name
+        default: Milo Hartveit
+    homeUrl:
+        type: url
+        label: Home link
+        default: /
+    heading:
+        type: text
+        label: Page heading
+        default: Writing
+    intro:
+        type: textarea
+        label: Introduction
+        rows: 3
+        default: Notes on interface craft, restraint, and the parts of the work that resist being turned into a process.

@@ -1,0 +1,24 @@
+fields:
+    label:
+        type: text
+        label: Section label
+        default: Projects
+    limit:
+        type: number
+        label: Projects to show
+        min: 1
+        max: 24
+        step: 1
+        default: "3"
+    showLink:
+        type: toggle
+        label: Show the index link
+        default: "1"
+    linkLabel:
+        type: text
+        label: Index link label
+        default: All projects
+    linkUrl:
+        type: url
+        label: Index link URL
+        default: /projects

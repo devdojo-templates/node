@@ -1,0 +1,26 @@
+fields:
+    showAvatar:
+        type: toggle
+        label: Show the avatar
+        default: "1"
+    avatar:
+        type: image
+        label: Avatar
+        default: /images/avatar.jpg
+    avatarAlt:
+        type: text
+        label: Avatar alt text
+        default: ""
+    name:
+        type: text
+        label: Name
+        default: Milo Hartveit
+    role:
+        type: text
+        label: Role
+        default: Product Designer
+    intro:
+        type: textarea
+        rows: 8
+        label: Introduction
+        default: '<p>Hello. I am Milo, a product designer in Copenhagen, currently at <a href="https://example.com" target="_blank" rel="noopener">Arbor</a>, where I work on the parts of a design system nobody photographs.</p><p>Before that I spent three years at <a href="https://example.com" target="_blank" rel="noopener">Halcyon</a> and started out as an intern at <a href="https://example.com" target="_blank" rel="noopener">Studio Peil</a> in Rotterdam.</p><p>I believe most interface problems are decision problems wearing a costume, and that the fastest way to a good product is to ship the boring version and then edit it in public.</p><p>I write here about once a month. You can also <a href="mailto:milo@hartveit.studio">email me</a>.</p>'

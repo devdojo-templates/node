@@ -1,0 +1,38 @@
+<Props
+    pages
+    links
+    copyright="© 2026"
+    note="Set in Inter and Literata. No trackers, no cookie banner."
+    showTheme="1"
+/>
+<footer class="px-6">
+    <div class="page-grid mx-auto max-w-3xl pb-16 md:pb-24">
+        <div class="h-px bg-line" aria-hidden="true"></div>
+        <div class="h-px bg-line max-md:hidden" aria-hidden="true"></div>
+        <div class="pt-10 md:pt-12">
+            <p class="text-base text-muted sm:text-sm">{copyright}</p>
+        </div>
+        <div class="pt-4 md:pt-12">
+            <nav aria-label="Footer">
+                <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
+                    <Foreach pages="item">
+                        <li><a href="{item.url}" class="link-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{item.label}</a></li>
+                    </Foreach>
+                </ul>
+            </nav>
+
+            <ul role="list" class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-muted">
+                <Foreach links="link">
+                    <li><a href="{link.url}" target="_blank" rel="noopener" class="link-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{link.label}</a></li>
+                </Foreach>
+            </ul>
+
+            <div class="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-base text-muted sm:text-sm">
+                <p class="max-w-[46ch] text-pretty">{note}</p>
+                <If showTheme>
+                    <button type="button" data-theme-toggle class="link-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"><span data-theme-label>Switch theme</span></button>
+                </If>
+            </div>
+        </div>
+    </div>
+</footer>

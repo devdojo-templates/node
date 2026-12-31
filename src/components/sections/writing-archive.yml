@@ -1,0 +1,9 @@
+fields:
+    showReadTime:
+        type: toggle
+        label: Show reading times
+        default: "1"
+    showDescription:
+        type: toggle
+        label: Show descriptions
+        default: "1"

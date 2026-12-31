@@ -1,0 +1,5 @@
+fields:
+    content:
+        type: richtext
+        label: Body
+        default: ""

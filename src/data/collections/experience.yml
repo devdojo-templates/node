@@ -1,0 +1,7 @@
+fields:
+    year: text
+    badge: text
+    role: text
+    org: text
+    orgUrl: url
+    location: text

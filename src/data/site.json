@@ -1,0 +1,20 @@
+{
+    "name": "Node",
+    "author": "Milo Hartveit",
+    "role": "Product Designer",
+    "location": "Copenhagen",
+    "email": "milo@hartveit.studio",
+    "footer_note": "Set in Inter and Literata. No trackers, no cookie banner.",
+    "nav_links": [
+        { "label": "Home", "url": "/" },
+        { "label": "Writing", "url": "/writing" },
+        { "label": "Projects", "url": "/projects" },
+        { "label": "About", "url": "/about" }
+    ],
+    "social": [
+        { "label": "Email", "url": "mailto:milo@hartveit.studio", "handle": "milo@hartveit.studio" },
+        { "label": "GitHub", "url": "https://github.com", "handle": "github.com/milohartveit" },
+        { "label": "Are.na", "url": "https://are.na", "handle": "are.na/milo-hartveit" },
+        { "label": "Bluesky", "url": "https://bsky.app", "handle": "@milo.hartveit.studio" }
+    ]
+}

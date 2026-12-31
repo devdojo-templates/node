@@ -1,0 +1,33 @@
+fields:
+    pages:
+        type: repeater
+        label: Pages
+        item_label: label
+        add_button_label: Add a page
+        source: site.nav_links
+        sub_fields:
+            label: text
+            url: url
+    links:
+        type: repeater
+        label: Elsewhere
+        item_label: label
+        add_button_label: Add a link
+        source: site.social
+        sub_fields:
+            label: text
+            url: url
+            handle: text
+    copyright:
+        type: text
+        label: Copyright line
+        default: © 2026
+    note:
+        type: textarea
+        label: Colophon note
+        rows: 2
+        default: Set in Inter and Literata. No trackers, no cookie banner.
+    showTheme:
+        type: toggle
+        label: Show the theme switch
+        default: "1"

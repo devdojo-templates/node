@@ -1,0 +1,17 @@
+{
+    "name": "Node",
+    "dialect": "html",
+    "description": "A dead-simple personal site for someone who writes — one flat type scale, hairlines that follow the column grid, and a keyboard-driven command menu behind a single floating button.",
+    "icon": "⌘",
+    "repo": "https://github.com/devdojo-templates/node",
+    "order": 38,
+    "category": "blog",
+    "theme": "light",
+    "accent": "#161615",
+    "pages": [
+        "Home",
+        "Writing",
+        "Projects",
+        "About"
+    ]
+}

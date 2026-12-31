@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Ledger",
+        "url": "https://github.com",
+        "description": "A plain-text budget that lives in a single file.",
+        "meta": "2026",
+        "external": "1"
+    },
+    {
+        "name": "Slate",
+        "url": "https://github.com",
+        "description": "A four-kilobyte CSS reset for reading-first sites.",
+        "meta": "2025",
+        "external": "1"
+    },
+    {
+        "name": "Passing Notes",
+        "url": "https://buttondown.email",
+        "description": "A short letter about interface details, twice a month.",
+        "meta": "Ongoing",
+        "external": "1"
+    },
+    {
+        "name": "Halftone",
+        "url": "https://are.na",
+        "description": "A photo journal, updated whenever the film comes back.",
+        "meta": "2024",
+        "external": "1"
+    }
+]

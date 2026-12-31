@@ -1,0 +1,15 @@
+fields:
+    label:
+        type: text
+        label: Section label
+        default: Elsewhere
+    links:
+        type: repeater
+        label: Links
+        item_label: label
+        add_button_label: Add a link
+        source: site.social
+        sub_fields:
+            label: text
+            url: url
+            handle: text

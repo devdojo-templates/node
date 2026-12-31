@@ -1,0 +1,9 @@
+fields:
+    label:
+        type: text
+        label: Section label
+        default: More writing
+    current:
+        type: text
+        label: Slug to leave out
+        default: ""

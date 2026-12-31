@@ -1,0 +1,4 @@
+fields:
+    label: text
+    value: text
+    meta: text

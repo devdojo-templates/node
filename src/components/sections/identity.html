@@ -1,0 +1,20 @@
+<Props
+    showAvatar="1"
+    avatar="/images/avatar.jpg"
+    avatarAlt=""
+    name="Milo Hartveit"
+    role="Product Designer"
+    intro='<p>Hello. I am Milo, a product designer in Copenhagen, currently at <a href="https://example.com" target="_blank" rel="noopener">Arbor</a>, where I work on the parts of a design system nobody photographs.</p><p>Before that I spent three years at <a href="https://example.com" target="_blank" rel="noopener">Halcyon</a> and started out as an intern at <a href="https://example.com" target="_blank" rel="noopener">Studio Peil</a> in Rotterdam.</p><p>I believe most interface problems are decision problems wearing a costume, and that the fastest way to a good product is to ship the boring version and then edit it in public.</p><p>I write here about once a month. You can also <a href="mailto:milo@hartveit.studio">email me</a>.</p>'
+/>
+<section class="px-6">
+    <div class="page-grid mx-auto max-w-3xl pt-24 pb-12 md:pt-32 md:pb-16">
+        <div class="pb-7 md:pb-0">
+            <If showAvatar>
+                <img src="{avatar}" alt="{avatarAlt}" width="320" height="320" class="mb-4 size-12 rounded-full object-cover outline-1 -outline-offset-1 outline-ink/10">
+            </If>
+            <h1 class="font-display font-semibold">{name}</h1>
+            <p class="text-muted">{role}</p>
+        </div>
+        <div class="running-text text-base/7 text-pretty">{!! intro !!}</div>
+    </div>
+</section>

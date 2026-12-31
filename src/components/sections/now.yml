@@ -1,0 +1,5 @@
+fields:
+    label:
+        type: text
+        label: Section label
+        default: Now

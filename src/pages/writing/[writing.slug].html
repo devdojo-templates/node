@@ -1,0 +1,10 @@
+<LayoutsMain showHome="1" :title="writing.title" :description="writing.description">
+    <SectionsEntryHeader
+        :title="writing.title"
+        :description="writing.description"
+        :dateFormatted="writing.dateFormatted"
+        :readTime="writing.readTime"
+    />
+    <SectionsEntryBody :content="writing.content"/>
+    <SectionsMoreWriting :items="entries" :current="writing.slug"/>
+</LayoutsMain>
